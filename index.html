@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local file encryption</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Local file encryption</h1>
+    <p class="subtitle">Runs entirely in your browser. Nothing is uploaded.</p>
+
+    <div class="tabs">
+      <button id="tabEncrypt">Encrypt</button>
+      <button id="tabDecrypt">Decrypt</button>
+      <button id="tabKeys">Keys</button>
+    </div>
+
+    <section id="panelMain">
+      <div class="row">
+        <div>
+          <label for="method">Method</label>
+          <select id="method">
+            <option value="key">Public key</option>
+            <option value="password">Password</option>
+          </select>
+        </div>
+        <div id="cipherField">
+          <label for="cipher">Cipher</label>
+          <select id="cipher"></select>
+        </div>
+      </div>
+
+      <div id="keyField">
+        <label id="keyLabel" for="keyInput">Public key</label>
+        <textarea id="keyInput" spellcheck="false" placeholder="-----BEGIN X25519+ML-KEM-768 PUBLIC KEY-----"></textarea>
+      </div>
+
+      <div id="passwordField" hidden>
+        <label for="passwordInput">Password</label>
+        <input type="password" id="passwordInput" autocomplete="off">
+      </div>
+
+      <label>File</label>
+      <div class="dropzone" id="dropzone"><span id="dropLabel"><b>Choose a file</b> or drop it here</span></div>
+      <input type="file" id="fileInput">
+
+      <button class="primary" id="submit" disabled>Encrypt file</button>
+      <div id="message"></div>
+    </section>
+
+    <section id="panelKeys" hidden>
+      <label for="keyType">Key type</label>
+      <select id="keyType"></select>
+      <button class="secondary" id="generate">Generate key pair</button>
+
+      <label for="publicOut">Public key (share this)</label>
+      <textarea id="publicOut" readonly spellcheck="false"></textarea>
+
+      <label for="privateOut">Private key (keep secret)</label>
+      <textarea id="privateOut" readonly spellcheck="false"></textarea>
+    </section>
+
+    <footer>Key exchange: ML-KEM (FIPS 203), X25519 or RSA-OAEP, then HKDF-SHA256. Files are sealed with an authenticated cipher. Passwords use scrypt.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
